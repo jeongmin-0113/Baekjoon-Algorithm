@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "BOJ: 예제 채점 (현재 파일)",
+      "type": "shell",
+      "command": "python",
+      "args": ["${workspaceFolder}/tools/bj.py", "test", "${file}"],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true, "focus": false },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "BOJ: 새 문제",
+      "type": "shell",
+      "command": "python",
+      "args": ["${workspaceFolder}/tools/bj.py", "new", "${input:problemId}"],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "BOJ: 직접 입력으로 실행 (현재 파일)",
+      "type": "shell",
+      "command": "python",
+      "args": ["${workspaceFolder}/tools/bj.py", "run", "${file}"],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true, "focus": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "BOJ: 커밋 (현재 파일)",
+      "type": "shell",
+      "command": "python",
+      "args": ["${workspaceFolder}/tools/bj.py", "done", "${file}"],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "BOJ: 디버그 빌드",
+      "type": "shell",
+      "command": "python",
+      "args": ["${workspaceFolder}/tools/bj.py", "debug-prep", "${file}"],
+      "presentation": { "reveal": "silent", "panel": "dedicated" },
+      "problemMatcher": ["$gcc"]
+    }
+  ],
+  "inputs": [
+    { "id": "problemId", "type": "promptString", "description": "백준 문제 번호" }
+  ]
+}
