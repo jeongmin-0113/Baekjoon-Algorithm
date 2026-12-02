@@ -25,9 +25,9 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1   # g++/gdb, Python, C/C++ 
 
 | 단계 | VS Code | 터미널 |
 |---|---|---|
-| 1. 새 문제 | `Ctrl+Shift+P` → Run Task → **BOJ: 새 문제** | `.\bj new 1000` |
+| 1. 새 문제 | **`Ctrl+Alt+N`** (또는 Run Task → **BOJ: 새 문제**) | `.\bj new 1000` |
 | 2. 예제 채점 | 풀이 파일에서 **`Ctrl+Shift+B`** | `.\bj test` |
-| 3. 직접 입력 실행 | Run Task → **BOJ: 직접 입력으로 실행** | `.\bj run` |
+| 3. 직접 입력 실행 | **`Ctrl+Alt+R`** (또는 Run Task → **BOJ: 직접 입력으로 실행**) | `.\bj run` |
 | 4. 디버깅 | **`F5`** (첫 번째 예제가 stdin 으로 들어감) | |
 | 5. 커밋 | Run Task → **BOJ: 커밋** | `.\bj done` (`--push` 로 push 까지) |
 
