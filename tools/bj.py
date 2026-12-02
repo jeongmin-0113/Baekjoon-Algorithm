@@ -1,6 +1,8 @@
 """백준(BOJ) C++ 풀이 도우미.
 
   bj new  <번호>          문제 제목/제한/예제를 받아와 solutions/에 템플릿 생성 후 VS Code로 열기
+                          파일 이름: [BOJ 번호] 제목 (날짜).cpp — 같은 날이면 그 파일을 다시 열고,
+                          다른 날 다시 풀면 새 날짜 파일을 만듦
   bj test [번호|파일]     컴파일 후 예제(.tests/<번호>/*.in)로 채점  (생략 시 가장 최근 수정한 풀이)
   bj run  [번호|파일]     컴파일 후 직접 입력으로 실행 (Ctrl+Z, Enter 로 입력 종료)
   bj done [번호|파일] [--push]   풀이를 커밋 (옵션: push)
@@ -9,6 +11,7 @@
 직접 만든 테스트는 .tests/<번호>/ 에 이름.in / 이름.out 으로 넣으면 같이 채점됩니다
 (.out 이 없으면 출력만 보여줌).
 """
+import hashlib
 import html
 import json
 import os
@@ -58,9 +61,10 @@ def find_solution(arg=None):
             return m.group(1), p.resolve()
         if not arg.isdigit():
             die(f"문제 번호나 .cpp 파일을 주세요: {arg}")
-        for f in SOL.glob("*.cpp"):
-            if f.name.startswith(f"[BOJ {arg}]"):
-                return arg, f
+        files = sorted((f for f in SOL.glob("*.cpp") if f.name.startswith(f"[BOJ {arg}]")),
+                       key=lambda f: f.stat().st_mtime, reverse=True)
+        if files:  # 같은 번호 풀이가 여러 개면 가장 최근 수정한 것
+            return arg, files[0]
         die(f"{arg}번 풀이가 없습니다. 먼저: bj new {arg}")
     files = sorted(SOL.glob("*.cpp"), key=lambda f: f.stat().st_mtime, reverse=True)
     if not files:
@@ -100,7 +104,9 @@ def cmd_new(args):
         die("사용법: bj new <문제번호>")
     num = args[0]
     SOL.mkdir(exist_ok=True)
-    existing = [f for f in SOL.glob("*.cpp") if f.name.startswith(f"[BOJ {num}]")]
+    suffix = f" ({date.today().isoformat()}).cpp"
+    existing = [f for f in SOL.glob("*.cpp")
+                if f.name.startswith(f"[BOJ {num}]") and f.name.endswith(suffix)]
     if existing:
         print(f"{Y}이미 있는 풀이를 엽니다: {existing[0].name}{X}")
         open_in_code(existing[0])
@@ -112,7 +118,7 @@ def cmd_new(args):
         print(f"{Y}문제 정보를 가져오지 못했습니다 ({e}). 제목 없이 생성합니다.{X}")
         p = {"title": "", "time": "?", "memory": "?", "samples": {}}
 
-    name = f"[BOJ {num}] {safe_name(p['title'])}".rstrip() + ".cpp"
+    name = f"[BOJ {num}] {safe_name(p['title'])}".rstrip() + suffix
     path = SOL / name
     tpl = TEMPLATE.read_text(encoding="utf-8")
     path.write_text(tpl.format(num=num, title=p["title"], time=p["time"],
@@ -143,7 +149,8 @@ def open_in_code(path):
 # ---------------------------------------------------------------- build
 def compile_src(src, num, debug=False):
     BUILD.mkdir(exist_ok=True)
-    exe = BUILD / (f"{num}_debug.exe" if debug else f"{num}.exe")
+    tag = f"{num}_{hashlib.md5(src.name.encode()).hexdigest()[:6]}"  # 같은 번호의 다른 풀이와 안 섞이게
+    exe = BUILD / (f"{tag}_debug.exe" if debug else f"{tag}.exe")
     if not debug and exe.exists() and exe.stat().st_mtime > src.stat().st_mtime:
         return exe
     gxx = shutil.which("g++")
@@ -232,8 +239,7 @@ def cmd_run(args):
 
 def cmd_debug_prep(args):
     num, src = find_solution(args[0] if args else None)
-    compile_src(src, num, debug=True)
-    shutil.copy(BUILD / f"{num}_debug.exe", BUILD / "debug.exe")
+    shutil.copy(compile_src(src, num, debug=True), BUILD / "debug.exe")
     first = sorted((TESTS / num).glob("*.in")) if (TESTS / num).exists() else []
     (BUILD / "debug.in").write_text(first[0].read_text(encoding="utf-8") if first else "",
                                     encoding="utf-8")
