@@ -1,0 +1,12 @@
+{
+  "folders": [
+    { "name": "Baekjoon-Algorithm", "path": "." }
+  ],
+  "settings": {
+    "terminal.integrated.cwd": "${workspaceFolder}",
+    "explorer.sortOrder": "modified"
+  },
+  "extensions": {
+    "recommendations": ["ms-vscode.cpptools"]
+  }
+}
