@@ -1,0 +1,14 @@
+{
+  "configurations": [
+    {
+      "name": "MinGW (winget WinLibs)",
+      "compilerPath": "${env:LOCALAPPDATA}/Microsoft/WinGet/Packages/BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/mingw64/bin/g++.exe",
+      "cStandard": "c17",
+      "cppStandard": "c++17",
+      "intelliSenseMode": "windows-gcc-x64",
+      "defines": ["LOCAL"],
+      "includePath": ["${workspaceFolder}/**"]
+    }
+  ],
+  "version": 4
+}

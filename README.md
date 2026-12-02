@@ -13,7 +13,15 @@
 | `tools/` | 풀이 도우미 스크립트 (`bj.py`), 템플릿 |
 
 ## 풀이 흐름 (VS Code)
-필요: [MinGW-w64 g++](https://winlibs.com/) (`winget install BrechtSanders.WinLibs.POSIX.UCRT`), Python 3, C/C++ 확장
+### 새 컴퓨터에서 처음 설정
+```powershell
+git clone https://github.com/jeongmin-0113/Baekjoon-Algorithm.git
+cd Baekjoon-Algorithm
+powershell -ExecutionPolicy Bypass -File .\setup.ps1   # g++/gdb, Python, C/C++ 확장 설치
+```
+그다음 VS Code 를 완전히 종료하고 `Baekjoon-Algorithm.code-workspace` 를 엽니다.
+
+### 사용법
 
 | 단계 | VS Code | 터미널 |
 |---|---|---|
